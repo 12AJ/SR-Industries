@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SR Industries | Hospital & Industrial Solutions</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#35c38f;
+      --secondary:#8fd36b;
+      --dark:#0f172a;
+      --muted:#64748b;
+      --bg:#f0fdfa;
+      --glass:rgba(255,255,255,0.75);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--dark);
+      overflow-x:hidden;
+    }
+
+    img{max-width:100%;display:block}
+
+    /* NAVBAR */
+    header{
+      position:fixed;
+      top:0;left:0;right:0;
+      z-index:1000;
+      backdrop-filter:blur(12px);
+      background:rgba(255,255,255,0.7);
+      border-bottom:1px solid rgba(0,0,0,0.05);
+    }
+    .nav{
+      max-width:1200px;
+      margin:auto;
+      padding:14px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .logo{font-weight:800;font-size:1.2rem;color:var(--primary)}
+    .nav a{margin-left:20px;text-decoration:none;color:var(--dark);font-weight:500}
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      padding:140px 20px 80px;
+      display:grid;
+      grid-template-columns:1.1fr 0.9fr;
+      gap:60px;
+      align-items:center;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at 20% 20%, #bbf7d0, transparent 60%),
+                 radial-gradient(circle at 80% 10%, #99f6e4, transparent 50%);
+      z-index:-1;
+    }
+
+    .hero h1{
+      font-size:clamp(2.6rem,5vw,3.6rem);
+      font-weight:800;
+      line-height:1.1;
+    }
+
+    .hero h1 span{color:var(--primary)}
+
+    .hero p{
+      margin:24px 0 36px;
+      font-size:1.05rem;
+      color:var(--muted);
+      max-width:520px;
+    }
+
+    .cta{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border-radius:999px;
+      font-weight:600;
+      text-decoration:none;
+      transition:.3s;
+    }
+
+    .btn.primary{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;
+      box-shadow:0 20px 40px rgba(53,195,143,.35);
+    }
+
+    .btn.secondary{
+      background:white;
+      color:var(--dark);
+      border:1px solid rgba(0,0,0,.08);
+    }
+
+    .btn:hover{transform:translateY(-3px)}
+
+    /* HERO VISUAL */
+    .hero-visual{
+      position:relative;
+    }
+
+    .glass-card{
+      background:var(--glass);
+      backdrop-filter:blur(14px);
+      border-radius:28px;
+      padding:22px;
+      box-shadow:0 30px 60px rgba(0,0,0,.15);
+      animation:float 6s ease-in-out infinite;
+    }
+
+    .glass-card img{border-radius:20px}
+
+    .badge{
+      position:absolute;
+      bottom:-18px;
+      left:30px;
+      background:white;
+      padding:14px 22px;
+      border-radius:18px;
+      font-weight:600;
+      box-shadow:0 20px 40px rgba(0,0,0,.15);
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;text-align:center}
+      .hero p{margin-left:auto;margin-right:auto}
+      .cta{justify-content:center}
+    }
+  </style>
+
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+<!-- GSAP CORE -->
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">SR Industries</div>
+    <nav>
+      <a href="#home" data-scroll>Home</a>
+      <a href="#services" data-scroll>Services</a>
+      <a href="#about" data-scroll>About</a>
+      <a href="#contact" data-scroll>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <h1>Trusted <span>Hospital & Industrial</span><br>Solutions Provider</h1>
+    <p>
+      We design and deliver advanced water treatment systems, CCTV security solutions
+      and sustainable solar infrastructure for hospitals, institutions and industries.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#contact" data-scroll>Get a Free Consultation</a>
+      <a class="btn secondary" href="#services" data-scroll>View Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="glass-card">
+      <!-- your first brochure image -->
+      <img src="./hero-image-1.jpeg" alt="SR Industries Solutions" />
+    </div>
+    <div class="badge">10+ Years Experience</div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services" id="services">
+  <div class="services-wrap">
+    <div class="services-header">
+      <span class="tag">What We Do</span>
+      <h2>Smart Security & Sustainable Energy Solutions</h2>
+      <p>
+        SR Industries delivers end‑to‑end CCTV surveillance systems and renewable solar
+        energy solutions designed for hospitals, institutions, and commercial spaces.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <!-- CCTV -->
+      <div class="service-card">
+        <div class="service-image">
+          <img src="./services-image-1.jpeg" alt="CCTV Camera Systems">
+        </div>
+        <div class="service-content">
+          <h3>CCTV Camera Security Systems</h3>
+          <p>
+            Advanced IP & Analog camera solutions with intelligent monitoring,
+            access control, and biometric attendance systems.
+          </p>
+          <ul>
+            <li>Security Camera & NVR Installation</li>
+            <li>Remote Video Monitoring</li>
+            <li>Design, Consultancy & Maintenance</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SOLAR -->
+      <div class="service-card reverse">
+        <div class="service-image">
+          <img src="./services-image-2.jpeg" alt="Solar Energy Systems">
+        </div>
+        <div class="service-content">
+          <h3>Solar Energy Solutions</h3>
+          <p>
+            Cost‑effective rooftop solar systems that reduce energy bills while
+            supporting a cleaner and sustainable future.
+          </p>
+          <ul>
+            <li>Renewable & Eco‑Friendly</li>
+            <li>Low Maintenance Systems</li>
+            <li>Long‑Term Cost Savings</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US SECTION -->
+<section class="about" id="about">
+  <div class="about-wrap">
+    <div class="about-grid">
+      <!-- TEXT -->
+      <div class="about-content">
+        <span class="tag">About SR Industries</span>
+        <h2>10+ Years of Expertise in Water, Security & Energy Solutions</h2>
+        <p>
+          SR Industries has been delivering comprehensive <strong>water treatment</strong>,
+          <strong>CCTV security</strong>, and <strong>solar energy</strong> solutions with a strong
+          commitment to quality and reliability. For over a decade, we have partnered with
+          hospitals, institutions, and industries to design systems that meet real-world
+          operational demands.
+        </p>
+
+        <p>
+          Our expertise spans <strong>Hemodialysis Water Treatment Units</strong>,
+          <strong>Autoclave & CSSD systems</strong>, <strong>STP / ETP plants</strong>,
+          <strong>drinking RO systems</strong>, <strong>UV & alkaline water purification</strong>,
+          and advanced <strong>CCTV & biometric attendance systems</strong>.
+        </p>
+
+        <div class="about-stats">
+          <div class="stat">
+            <h3>10+</h3>
+            <span>Years Experience</span>
+          </div>
+          <div class="stat">
+            <h3>100+</h3>
+            <span>Projects Delivered</span>
+          </div>
+          <div class="stat">
+            <h3>Multi-City</h3>
+            <span>Service Coverage</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMAGE -->
+      <div class="about-image">
+        <img src="./about-us-1.jpeg" alt="Water Treatment Solutions">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS / PROJECTS SECTION -->
+<section class="clients" id="clients">
+  <div class="clients-wrap">
+    <div class="clients-header">
+      <span class="tag">Our Clients</span>
+      <h2>Trusted by Leading Hospitals & Institutions</h2>
+      <p>
+        We are proud to work with hospitals, healthcare institutions, and infrastructure
+        partners across Maharashtra. Each project reflects our commitment to quality,
+        reliability, and long-term performance.
+      </p>
+    </div>
+
+    <div class="clients-grid">
+      <div class="client-card">
+        <img src="./client-1.jpeg" alt="New Life Fetal Medicine & Therapy Centre">
+        <h4>New Life Fetal Medicine & Therapy Centre</h4>
+        <span>Nagpur</span>
+      </div>
+      <div class="client-card">
+        <img src="./client-2.jpeg" alt="Nandini Multispeciality Hospital">
+        <h4>Nandini Multispeciality Hospital</h4>
+        <span>Nagpur</span>
+      </div>
+      <div class="client-card">
+        <img src="./client-3.jpeg" alt="Matru Sewa Sangh Maternity Home">
+        <h4>Matru Sewa Sangh Maternity Home</h4>
+        <span>Nagpur</span>
+      </div>
+      <div class="client-card">
+        <img src="./client-4.jpeg" alt="Rainbow Institute of Medical Sciences">
+        <h4>Rainbow Institute of Medical Sciences</h4>
+        <span>Amravati</span>
+      </div>
+      <div class="client-card">
+        <img src="./client-5.jpeg" alt="Sunshine Super Speciality Hospital">
+        <h4>Sunshine Super Speciality Hospital</h4>
+        <span>Amravati</span>
+      </div>
+      <div class="client-card">
+        <img src="./client-6.jpeg" alt="Janarpan Hospital">
+        <h4>Janarpan Hospital</h4>
+        <span>Amravati</span>
+      </div>
+      <div class="client-card">
+        <img src="./client-7.jpeg" alt="Anant Hospital">
+        <h4>Anant Hospital</h4>
+        <span>Paratwada</span>
+      </div>
+      <div class="client-card">
+        <img src="./client-8.jpeg" alt="Shree Sant Achyut Maharaj Heart Hospital">
+        <h4>Shree Sant Achyut Maharaj Heart Hospital</h4>
+        <span>Amravati</span>
+      </div>
+      <div class="client-card">
+        <img src="./client-9.jpeg" alt="Shriram Hospitals">
+        <h4>Shriram Hospitals</h4>
+        <span>Sultanpur</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT US SECTION -->
+<section class="contact" id="contact">
+  <div class="contact-wrap">
+    <div class="contact-header">
+      <span class="tag">Contact Us</span>
+      <h2>Let’s Connect</h2>
+      <p>
+        Reach out to us for consultations, project discussions, or service support.
+        Our team is just a message away.
+      </p>
+    </div>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <!-- <h4>Service & Projects</h4> -->
+        <a href="https://wa.me/918554855231" target="_blank">📱 +91 8554855231</a>
+      </div>
+      <div class="contact-card">
+        <!-- <h4>Service & Projects</h4> -->
+        <a href="https://wa.me/919096902490" target="_blank">📱 +91 90969 02490</a>
+      </div>
+      <div class="contact-card">
+        <!-- <h4>Sales & Consultation</h4> -->
+        <a href="https://wa.me/919921007441" target="_blank">📱 +91 99210 07441</a>
+      </div>
+      <div class="contact-card">
+        <!-- <h4>Support & Enquiries</h4> -->
+        <a href="mailto:care.srindustries@gmail.com">care.srindustries@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="contact-footer">
+      <span>Nagpur</span> · <span>Amravati</span> · <span>Akola</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{
+  padding:120px 20px;
+  background:linear-gradient(135deg,#e6fffa,#f8fffc);
+}
+.contact-wrap{
+  max-width:1100px;
+  margin:auto;
+  text-align:center;
+}
+.contact-header h2{
+  font-size:clamp(2rem,4vw,2.6rem);
+  font-weight:800;
+  margin:16px 0;
+}
+.contact-header p{
+  color:var(--muted);
+  max-width:520px;
+  margin:0 auto 60px;
+}
+.contact-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.contact-card{
+  background:white;
+  padding:15px 15px;
+  border-radius:24px;
+  box-shadow:0 25px 50px rgba(0,0,0,.12);
+  transition:.35s;
+}
+.contact-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 35px 70px rgba(0,0,0,.18);
+}
+.contact-card h4{
+  font-size:1.1rem;
+  font-weight:700;
+  margin-bottom:14px;
+}
+.contact-card a{
+  text-decoration:none;
+  font-weight:600;
+  color:var(--primary);
+}
+.contact-footer{
+  margin-top:60px;
+  font-weight:600;
+  color:var(--muted);
+}
+</style>
+
+<style>
+.clients{
+  padding:120px 20px;
+  background:#f8fffc;
+}
+.clients-wrap{
+  max-width:1200px;
+  margin:auto;
+}
+.clients-header{
+  text-align:center;
+  max-width:720px;
+  margin:0 auto 70px;
+}
+.clients-header h2{
+  font-size:clamp(2rem,4vw,2.6rem);
+  font-weight:800;
+  margin:16px 0;
+}
+.clients-header p{
+  color:var(--muted);
+}
+.clients-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+.client-card{
+  background:white;
+  border-radius:24px;
+  padding:18px;
+  box-shadow:0 25px 50px rgba(0,0,0,.1);
+  transition:.4s;
+  text-align:center;
+}
+.client-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 35px 70px rgba(0,0,0,.15);
+}
+.client-card img{
+  border-radius:18px;
+  height:180px;
+  width:100%;
+  object-fit:cover;
+  margin-bottom:16px;
+}
+.client-card h4{
+  font-size:1.05rem;
+  font-weight:700;
+}
+.client-card span{
+  font-size:.85rem;
+  color:var(--muted);
+}
+@media(max-width:600px){
+  .client-card img{height:160px}
+  .nav{flex-direction:column;align-items:'center'}
+  .logo{margin-bottom:10px}
+}
+</style>
+
+<style>
+.about{
+  padding:120px 20px;
+  background:linear-gradient(180deg,#f0fdfa 0%, #ffffff 100%);
+}
+.about-wrap{
+  max-width:1200px;
+  margin:auto;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:70px;
+  align-items:center;
+}
+.about-content h2{
+  font-size:clamp(2rem,4vw,2.6rem);
+  font-weight:800;
+  margin:16px 0 20px;
+}
+.about-content p{
+  color:var(--muted);
+  margin-bottom:18px;
+  line-height:1.7;
+}
+.about-stats{
+  display:flex;
+  gap:30px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+.stat{
+  background:white;
+  padding:22px 26px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.08);
+  text-align:center;
+  min-width:140px;
+}
+.stat h3{
+  font-size:1.8rem;
+  font-weight:800;
+  color:var(--primary);
+}
+.stat span{
+  font-size:.9rem;
+  color:var(--muted);
+}
+.about-image img{
+  border-radius:30px;
+  box-shadow:0 30px 60px rgba(0,0,0,.18);
+}
+@media(max-width:900px){
+  .about-grid{
+    grid-template-columns:1fr;
+  }
+  .about-content{text-align:center}
+  .about-stats{justify-content:center}
+}
+</style>
+
+<style>
+.services{
+  padding:100px 20px;
+  background:white;
+}
+.services-wrap{
+  max-width:1200px;
+  margin:auto;
+}
+.services-header{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 70px;
+}
+.services-header .tag{
+  display:inline-block;
+  padding:8px 18px;
+  border-radius:999px;
+  background:rgba(53,195,143,.15);
+  color:var(--primary);
+  font-weight:600;
+  margin-bottom:16px;
+}
+.services-header h2{
+  font-size:clamp(2rem,4vw,2.6rem);
+  font-weight:800;
+  margin-bottom:16px;
+}
+.services-header p{
+  color:var(--muted);
+}
+.services-grid{
+  display:flex;
+  flex-direction:column;
+  gap:80px;
+}
+.service-card{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+.service-card.reverse{
+  direction:rtl;
+}
+.service-card.reverse *{
+  direction:ltr;
+}
+.service-image img{
+  border-radius:28px;
+  box-shadow:0 30px 60px rgba(0,0,0,.15);
+}
+.service-content h3{
+  font-size:1.6rem;
+  font-weight:700;
+  margin-bottom:14px;
+}
+.service-content p{
+  color:var(--muted);
+  margin-bottom:18px;
+}
+.service-content ul{
+  list-style:none;
+  display:grid;
+  gap:10px;
+}
+.service-content li{
+  position:relative;
+  padding-left:28px;
+  font-weight:500;
+}
+.service-content li::before{
+  content:"✔";
+  position:absolute;
+  left:0;
+  color:var(--primary);
+  font-weight:700;
+}
+@media(max-width:900px){
+  .service-card{
+    grid-template-columns:1fr;
+  }
+  .service-card.reverse{
+    direction:ltr;
+  }
+}
+</style>
+
+<style>
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(40px);transition:opacity .8s ease, transform .8s ease}
+.fade-up.animate{opacity:1;transform:none}
+
+.fade-left{opacity:0;transform:translateX(-40px);transition:opacity .8s ease, transform .8s ease}
+.fade-left.animate{opacity:1;transform:none}
+
+.fade-right{opacity:0;transform:translateX(40px);transition:opacity .8s ease, transform .8s ease}
+.fade-right.animate{opacity:1;transform:none}
+
+.scale-in{opacity:0;transform:scale(.9);transition:opacity .8s ease, transform .8s ease}
+.scale-in.animate{opacity:1;transform:scale(1)}
+</style>
+
+<script>
+// Scroll-based animations using IntersectionObserver
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('animate');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+// Assign animation classes dynamically
+const animationMap = [
+  { selector: '.service-card', class: 'fade-up' },
+  { selector: '.about-content', class: 'fade-left' },
+  { selector: '.about-image', class: 'fade-right' },
+  { selector: '.client-card', class: 'scale-in' },
+  { selector: '.contact-card', class: 'fade-up' }
+];
+
+animationMap.forEach(item => {
+  document.querySelectorAll(item.selector).forEach(el => {
+    el.classList.add(item.class);
+    observer.observe(el);
+  });
+});
+</script>
+<script>
+// NAV SMOOTH SCROLL (GSAP powered)
+document.querySelectorAll('[data-scroll]').forEach(link => {
+link.addEventListener('click', e => {
+e.preventDefault();
+const target = document.querySelector(link.getAttribute('href'));
+if (!target) return;
+
+
+gsap.to(window, {
+duration: 1.1,
+scrollTo: { y: target, offsetY: 90 },
+ease: 'power4.inOut'
+});
+});
+});
+</script>
+</body>
+</html>
